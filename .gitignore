@@ -1,0 +1,12 @@
+# R session files
+.RData
+.Rhistory
+.Rproj.user/
+*.Rproj
+
+# macOS
+.DS_Store
+
+# raw data is too large for GitHub (see README)
+data/services-*.csv
+*.zip

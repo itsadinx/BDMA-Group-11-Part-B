@@ -1,8 +1,10 @@
 # Group Project Part B: predicting late or cancelled NS trains
 
 data_folder      <- "data/"   # run from the repository folder that contains data/
+if (!dir.exists(data_folder)) {
+  stop("Set the working directory to the repository folder (the one that contains data/)")
+}
 processed_folder <- paste0(data_folder, "processed/")
-
 dir.create(processed_folder, showWarnings = FALSE)
 
 months <- c(paste0("2025-", sprintf("%02d", 1:12)),
@@ -13,6 +15,11 @@ rail_types <- c("Intercity", "Sprinter", "Intercity direct", "Sneltrein", "Stopt
 ns_blue   <- "#003082"
 ns_yellow <- "#FFC917"
 
+
+# Install only the packages that are missing, then load them
+packages <- c("plyr", "ggplot2", "scales", "stargazer", "rpart", "ranger", "pROC")
+missing_packages <- packages[!packages %in% rownames(installed.packages())]
+if (length(missing_packages) > 0) install.packages(missing_packages)
 library(plyr)
 library(ggplot2)
 
